@@ -4,15 +4,31 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,8 +67,28 @@ fun CalculadoraPreview() {
 
         ContainerBase(
             titulo = "Calculadora de Preço",
+            corFundoTopBar = Color.White,
+            corTituloTopBar = Color.Black,
+            navigationIcon = {
+                IconButton(
+                    modifier = Modifier
+                        .size(50.dp)
+                    ,
+                    shape = RoundedCornerShape(12.dp),
+                    onClick = { /* Ação de navegação */ }
 
+                ) {
+                    Icon(modifier = Modifier
+                        .fillMaxSize()
+                        ,
+                        painter = painterResource(id = R.drawable.icone),
+                        contentDescription = "Ícone de Navegação",
+                        tint = Color.Unspecified
+                    )
+                }
+            },
             conteudo = {
+
                 //botaoFlutuante = { AddProduto(onClick = {}) },
                 Text(
                     "Meus Produtos",
@@ -60,21 +96,56 @@ fun CalculadoraPreview() {
                     fontWeight = FontWeight.Bold
                 )
                 Text("Cadastre seus produtos e descubra o custo real de cada um")
-                Button(onClick = {}, Modifier
-                    .padding(all = 10.dp)
-                    .fillMaxWidth()
+
+                ExtendedFloatingActionButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(15.dp)
+                    ,
+                    onClick = {}
                 ) {
-                    Text("Novo Produto")
+                    Icon(
+                        painter = painterResource(id=R.drawable.baseline_add_24),
+                        contentDescription = "Add"
+                    )
+                    Text("Adicionar produto")
                 }
-                ElevatedCard {
+
+                ElevatedCard(
+                    modifier = Modifier
+                    ,
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp)
+                ) {
                     Column(
                         Modifier
-                            .padding(15.dp)
+                            .padding(all = 30.dp)
                             .fillMaxWidth()
                     ) {
+                        Column(modifier = Modifier
+                            .fillMaxWidth()
+                            ,
+                        ) {
+                            Image(
+                                modifier = Modifier
+                                    .align(Alignment.CenterHorizontally)
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .size(80.dp)
+                                ,
+
+                                painter = painterResource(
+                                    id = R.drawable.pao),
+                                contentDescription = "Pão"
+                            )
+                        }
                         Text("Nenhum produto cadastrado",
-                            fontWeight = FontWeight.Bold)
-                        Text("Comece cadastrando um produto e os ingredientes usados nele. A gente soma tudo e mostra o preço de custo final.")
+                            modifier = Modifier
+                                .fillMaxWidth()
+                            ,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                        Text("Comece cadastrando um produto e os ingredientes usados nele. A gente soma tudo e mostra o preço de custo final.",
+                                textAlign = TextAlign.Center)
                     }
                 }
             }

@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -79,6 +82,7 @@ fun ContainerBase(
     modifier: Modifier = Modifier,
     titulo: String = "",
     navigationIcon: @Composable () -> Unit = {},
+    iconModifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     paddingConteudo: Dp = 16.dp,
@@ -90,15 +94,26 @@ fun ContainerBase(
         modifier = modifier,
         topBar = {
             if (titulo.isNotBlank()) {
-                TopAppBar(
-                    title = { Text(text = titulo) },
-                    navigationIcon = navigationIcon,
-                    actions = actions,
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = corFundoTopBar,
-                        titleContentColor = corTituloTopBar
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding() // Evita sobrepor a barra de status do sistema
+                        .padding(all= 0.dp), // Margem externa para "flutuar"
+                    //shape = RoundedCornerShape(100), // 50% cria formato de pílula (ou use 16.dp para cantos suaves)
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    shadowElevation = 6.dp // Altura da sombra
+                ) {
+                    TopAppBar(
+                        title = { Text(text = titulo) },
+                        navigationIcon = navigationIcon,
+                        actions = actions,
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = corFundoTopBar,
+                            titleContentColor = corTituloTopBar
+                        )
                     )
-                )
+                }
+
             }
         },
         floatingActionButton = floatingActionButton
