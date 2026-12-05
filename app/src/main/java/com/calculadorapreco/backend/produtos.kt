@@ -1,6 +1,7 @@
 package com.calculadorapreco.backend
 
 import kotlin.math.roundToInt
+import kotlin.reflect.KProperty
 
 /**
  * Representa um produto produzido ou comercializado pelo usuário.
@@ -15,6 +16,7 @@ data class Produto(
     var descricao: String,
     var rendimento: Int,
     var margemLucro: Int,
+    var ingredientes: List<Ingrediente>
 )
 
 /**
