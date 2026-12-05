@@ -1,0 +1,81 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Arquivos compilados e pacotes Android
+*.apk
+*.aar
+*.ap_
+*.aab
+output-metadata.json
+
+# Arquivos da ART/Dalvik VM e classes Java/Kotlin
+*.dex
+*.class
+
+# Diretórios de build e arquivos gerados
+bin/
+gen/
+out/
+release/
+
+# Gradle e caches do Kotlin
+.gradle/
+.kotlin/
+build/
+!**/src/**/build/
+!**/test/**/build/
+
+# Configurações locais (caminho do SDK, chaves locais, etc.)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+# Caso queira compartilhar configurações de estilo de código da equipe,
+# remova '.idea/' acima e descomente as linhas específicas abaixo:
+# .idea/workspace.xml
+# .idea/tasks.xml
+# .idea/gradle.xml
+# .idea/assetWizardSettings.xml
+# .idea/dictionaries
+# .idea/libraries
+# .idea/caches
+# .idea/modules.xml
+# .idea/navEditor.xml
+# .idea/misc.xml
+# .idea/deploymentTargetDropDown.xml
+
+# Ferramentas de build nativo (C/C++) e NDK
+.externalNativeBuild/
+.cxx/
+obj/
+
+# Capturas, navegação e profiling do Android Studio
+captures/
+.navigation/
+*.hprof
+
+# Arquivos de log e temporários do sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Chaves de assinatura (Keystore) - NUNCA envie para repositórios públicos
+*.jks
+*.keystore
+
+# Arquivos do Google Services / Firebase (opcional, descomente se contiver chaves privadas)
+google-services.json
