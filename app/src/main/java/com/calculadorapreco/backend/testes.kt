@@ -1,7 +1,9 @@
 package com.calculadorapreco.backend
 
+import androidx.compose.runtime.mutableStateListOf
+
 object DadosTeste {
-    val listaVazia = mutableListOf<Produto>()
+    val listaVazia = mutableStateListOf<Produto>()
 
     val produtosFicticios = mutableListOf(
         Produto(
@@ -10,10 +12,10 @@ object DadosTeste {
             rendimento = 12, // 12 fatias
             margemLucro = 100, // 100% de lucro
             ingredientes = listOf(
-                Ingrediente("Farinha de Trigo", "Peso", 550, 1f, "kg", 300f, "g"),
-                Ingrediente("Açúcar", "Peso", 480, 1f, "kg", 250f, "g"),
-                Ingrediente("Óleo de Soja", "Volume", 750, 900f, "ml", 150f, "ml"),
-                Ingrediente("Ovos", "Unidade", 1800, 30f, "un", 3f, "un")
+                Ingrediente(id = 1, "Farinha de Trigo", "Peso", 550, 1.0, "kg", 300.0, "g"),
+                Ingrediente(id= 2,"Açúcar", "Peso", 480, 1.0, "kg", 250.0, "g"),
+                Ingrediente(id = 3,"Óleo de Soja", "Volume", 750, 900.0, "ml", 150.0, "ml"),
+                Ingrediente(id = 4, "Ovos", "Unidade", 1800, 30.0, "un", 3.0, "un")
             )
         ),
         Produto(
@@ -22,9 +24,9 @@ object DadosTeste {
             rendimento = 30, // 30 unidades
             margemLucro = 150, // 150% de lucro
             ingredientes = listOf(
-                Ingrediente("Leite Condensado", "Peso", 650, 395f, "g", 395f, "g"),
-                Ingrediente("Creme de Leite", "Peso", 350, 200f, "g", 100f, "g"),
-                Ingrediente("Chocolate em Pó", "Peso", 1800, 500f, "g", 50f, "g")
+                Ingrediente(id = 1, "Leite Condensado", "Peso", 650, 395.0, "g", 395.0, "g"),
+                Ingrediente(id = 2,"Creme de Leite", "Peso", 350, 200.0, "g", 100.0, "g"),
+                Ingrediente(id = 3,"Chocolate em Pó", "Peso", 1800, 500.0, "g", 50.0, "g")
             )
         )
     )

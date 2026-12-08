@@ -1,7 +1,8 @@
 package com.calculadorapreco.backend
 
+import java.util.Locale
 import kotlin.math.roundToInt
-import kotlin.reflect.KProperty
+
 
 /**
  * Representa um produto produzido ou comercializado pelo usuário.
@@ -12,11 +13,12 @@ import kotlin.reflect.KProperty
  * @property margemLucro Porcentagem da margem de lucro desejada sobre o custo de produção.
  */
 data class Produto(
-    var nome: String,
-    var descricao: String,
-    var rendimento: Int,
-    var margemLucro: Int,
-    var ingredientes: List<Ingrediente>
+    val id: Long = 0,
+    val nome: String,
+    val descricao: String,
+    val rendimento: Int,
+    val margemLucro: Int,
+    val ingredientes: List<Ingrediente>
 )
 
 /**
@@ -33,12 +35,13 @@ data class Produto(
  * @property qtdUsadaTipo Unidade de medida utilizada na receita ("kg", "g", "L", "ml", "un").
  */
 data class Ingrediente(
-    var nome: String,
+    val id: Long = 0,
+    val nome: String,
     val medida: String,
     val embalagemPreco: Int,
-    val embalagemQtd: Float,
+    val embalagemQtd: Double,
     val embalagemTipoMedida: String,
-    val qtdUsada: Float,
+    val qtdUsada: Double,
     val qtdUsadaTipo: String
 )
 
@@ -83,7 +86,7 @@ fun calcularCustoIngrediente(ingrediente: Ingrediente): Int {
         ingrediente.qtdUsada
     }
 
-    if (embalagemQtdNormalizada == 0f) return 0
+    if (embalagemQtdNormalizada <= 0) return 0
 
     val custoUnidade = ingrediente.embalagemPreco / embalagemQtdNormalizada
     val custoTotal = custoUnidade * qtdUsadaNormalizada
@@ -97,9 +100,9 @@ fun calcularCustoIngrediente(ingrediente: Ingrediente): Int {
  * @return Soma total do custo de todos os ingredientes da receita.
  */
 fun calculoCustoReceita(lista: List<Ingrediente>): Int {
-    var total = 0
-    for (item in lista) {
-        total += calcularCustoIngrediente(item)
-    }
-    return total
+    return lista.sumOf { calcularCustoIngrediente(it) }
+}
+
+fun conversorEmDinheiro(valor: Int): String{
+    return String.format(Locale.forLanguageTag("pt-BR"), "%.2f", valor / 100.0)
 }
